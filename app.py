@@ -111,6 +111,14 @@ haftalik_linkler = {
             "https://wordwall.net/resource/29938881?wwmethod=link",
             "https://wordwall.net/resource/54558158?wwmethod=link"
         ]
+    },
+    "10": {
+        "youtube": [],
+        "wordwall": [
+            "https://wordwall.net/resource/57825000?wwmethod=link",
+            "https://wordwall.net/resource/5672826?wwmethod=link",
+            "https://wordwall.net/tr/resource/83397328?wwmethod=link"
+        ]
     }
 }
 
@@ -137,9 +145,27 @@ st.markdown("""
 
 st.markdown("---")
 
-# Hafta Seçimi (9. Hafta Eklendi)
-secim = st.selectbox("🎯 Lütfen çalışmak istediğiniz haftayı seçin:", ["1", "2", "3", "4", "5", "6", "7", "8", "9"])
+# Hafta Seçimi (haftalar sözlükten otomatik gelir, en son hafta seçili açılır)
+haftalar = list(haftalik_linkler.keys())
+secim = st.selectbox("🎯 Lütfen çalışmak istediğiniz haftayı seçin:", haftalar, index=len(haftalar) - 1)
 st.markdown("---")
+
+# Sınav Duyurusu (tüm haftalarda görünür)
+st.warning("""📝 **SINAV DUYURUSU – Term 1 Checkpoint 1 · 1 Aralık 2026 Salı**
+
+📖 **Kitap:** Amaze 4 Book A (sayfa 6-31)
+
+**Üniteler ve kelimeler:**
+- **Unit 1 – Times with Family:** visit grandparents, take a trip, go camping, go out to eat...
+- **Unit 2 – Celebrations Over Time:** culture, costume, parade, festival, tradition, fireworks...
+- **Unit 3 – Taste The World:** peppers, onions, mushrooms, carrots, cereal...
+
+**Dil yapıları:**
+- **Aktiviteler (gerund & infinitive):** *We enjoy playing board games. We decided to play board games. Dad wants to have a picnic.*
+- **Geçmiş ve bugün:** *In the past, there weren't any computers. Kids played with jigsaw puzzles. Today, kids play computer games.*
+- **Yiyecek miktarları (there is/are, some/any):** *There are five cucumbers. Is there any milk? Yes, there is some milk. / No, there isn't any milk.*
+
+🎧 Sınavda dinleme bölümü var, **kendi kulaklığını getirmeyi unutma!**""")
 
 # Özel Uyarı Mesajları
 if secim == "6":
@@ -156,6 +182,10 @@ elif secim == "8":
 
 elif secim == "9":
     st.info("📌 **9. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Metodbox:** 13.11.2026 tarihli 'Amaze 4 Book A Unit 4' videosu izlenip interaktif materyaller yapılacak.\n\n2️⃣ **Highlights Library:** Tam 5 kitap (Ready for School, What Is That, Mouse's Adventure, Past My Bedtime, Goosey-Gog and Ducketty-Duck) okunup quizleri çözülecek.\n\n3️⃣ **Aile Etkinliği (BRIGHT):** Ailece hayali bir 'Aile Robotu' (Family Robot) tasarlanacak, ona isim verilip İngilizce neler yapabildiği yazılacak.\n\n4️⃣ **Çalışma Kâğıtları:** 'Weekend Worksheet 9' ve Ünite 1-4 tekrar ödevleri tamamlanıp Pazartesi günü okula teslim edilecek.")
+    st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
+
+elif secim == "10":
+    st.info("📌 **10. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıdı:** 'Weekend Worksheet 10' (Ancient Greece, geçmiş zaman) tamamlanıp **30 Kasım Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Metodbox:** Ev Çalışmaları'ndaki 27.11.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 10 with AUDIO'.\n\n3️⃣ **Dijital Görev:** Canva'da, D etkinliğinde yazdığın müze ya da tarihi yer hakkında bir poster hazırla; yerin ve oradaki eserlerin resimlerini ekle.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Ailemin Zaman Makinesi ⏳:** Bir aile büyüğüne eğlenceli bir anısını sor, anıyı İngilizce geçmiş zamanla anlat (*We visited a museum. We saw old statues. We took pictures.*) ve üç fiili ona öğret. Bakalım hatırlayabilecek mi? 🏆\n\n5️⃣ **Highlights:** Ödevin üzerindeki kitap okunacak.")
     st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
 
 # Videolar ve Oyunları 2 Sütuna Ayırma
