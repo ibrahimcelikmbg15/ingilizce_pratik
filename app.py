@@ -119,6 +119,15 @@ haftalik_linkler = {
             "https://wordwall.net/resource/5672826?wwmethod=link",
             "https://wordwall.net/tr/resource/83397328?wwmethod=link"
         ]
+    },
+    "11": {
+        "youtube": [],
+        "wordwall": [
+            "https://wordwall.net/resource/57825000?wwmethod=link",
+            "https://wordwall.net/resource/53740066?wwmethod=link",
+            "https://wordwall.net/resource/26213826?wwmethod=link",
+            "https://wordwall.net/resource/73159371?wwmethod=link"
+        ]
     }
 }
 
@@ -150,23 +159,6 @@ haftalar = list(haftalik_linkler.keys())
 secim = st.selectbox("🎯 Lütfen çalışmak istediğiniz haftayı seçin:", haftalar, index=len(haftalar) - 1)
 st.markdown("---")
 
-# Sınav Duyurusu (tüm haftalarda görünür)
-st.warning("""📝 **SINAV DUYURUSU – Term 1 Checkpoint 1 · 1 Aralık 2026 Salı**
-
-📖 **Kitap:** Amaze 4 Book A (sayfa 6-31)
-
-**Üniteler ve kelimeler:**
-- **Unit 1 – Times with Family:** visit grandparents, take a trip, go camping, go out to eat...
-- **Unit 2 – Celebrations Over Time:** culture, costume, parade, festival, tradition, fireworks...
-- **Unit 3 – Taste The World:** peppers, onions, mushrooms, carrots, cereal...
-
-**Dil yapıları:**
-- **Aktiviteler (gerund & infinitive):** *We enjoy playing board games. We decided to play board games. Dad wants to have a picnic.*
-- **Geçmiş ve bugün:** *In the past, there weren't any computers. Kids played with jigsaw puzzles. Today, kids play computer games.*
-- **Yiyecek miktarları (there is/are, some/any):** *There are five cucumbers. Is there any milk? Yes, there is some milk. / No, there isn't any milk.*
-
-🎧 Sınavda dinleme bölümü var, **kendi kulaklığını getirmeyi unutma!**""")
-
 # Özel Uyarı Mesajları
 if secim == "6":
     st.info("📌 **6. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Metodbox Ev Çalışmaları:** 23.10.2026 tarihli video izlenip etkinlikleri yapılacak.\n\n2️⃣ **Highlights Library:** 'The Birthday Party (Level 6)' kitabı okunup quizi çözülecek.")
@@ -186,6 +178,10 @@ elif secim == "9":
 
 elif secim == "10":
     st.info("📌 **10. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıdı:** 'Weekend Worksheet 10' (Ancient Greece, geçmiş zaman) tamamlanıp **30 Kasım Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Metodbox:** Ev Çalışmaları'ndaki 27.11.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 10 with AUDIO'.\n\n3️⃣ **Dijital Görev:** Canva'da, D etkinliğinde yazdığın müze ya da tarihi yer hakkında bir poster hazırla; yerin ve oradaki eserlerin resimlerini ekle.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Ailemin Zaman Makinesi ⏳:** Bir aile büyüğüne eğlenceli bir anısını sor, anıyı İngilizce geçmiş zamanla anlat (*We visited a museum. We saw old statues. We took pictures.*) ve üç fiili ona öğret. Bakalım hatırlayabilecek mi? 🏆\n\n5️⃣ **Highlights:** Ödevin üzerindeki kitap okunacak.")
+    st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
+
+elif secim == "11":
+    st.info("📌 **11. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıtları:** 'Weekend Worksheet 11' (müze ve sanat) ile ek ödev 'Used to / Didn't use to' kâğıdı tamamlanıp **7 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Highlights Library:** 'Exploring Art at the Museum' (Level 7) kitabı dinlenip okunacak, etkinlikleri yapılacak; ödevdeki soruları bu hikâyeye göre cevaplanacak.\n\n3️⃣ **Metodbox:** Ev Çalışmaları'ndaki 4.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 11 with AUDIO'.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Gizli Müze 🎨:** Evden 5 güvenli eşya seçip ailece komik bir yüz, hayvan ya da hayal ettiğin bir eser yap. Esere isim verip ailene tanıt (*My masterpiece is called 'Funny Robot'. I made it with my dad.*).\n\n💡 **Konu hatırlatması – used to / didn't use to:** Geçmişteki alışkanlıklar için kullanılır. *I used to play with toy cars. I didn't use to like vegetables.*")
     st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
 
 # Videolar ve Oyunları 2 Sütuna Ayırma
