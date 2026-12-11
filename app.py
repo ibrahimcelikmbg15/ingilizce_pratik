@@ -128,6 +128,14 @@ haftalik_linkler = {
             "https://wordwall.net/resource/26213826?wwmethod=link",
             "https://wordwall.net/resource/73159371?wwmethod=link"
         ]
+    },
+    "12": {
+        "youtube": [],
+        "wordwall": [
+            "https://wordwall.net/resource/90545682?wwmethod=link",
+            "https://wordwall.net/resource/12674982?wwmethod=link",
+            "https://wordwall.net/resource/100572640?wwmethod=link"
+        ]
     }
 }
 
@@ -182,6 +190,10 @@ elif secim == "10":
 
 elif secim == "11":
     st.info("📌 **11. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıtları:** 'Weekend Worksheet 11' (müze ve sanat) ile ek ödev 'Used to / Didn't use to' kâğıdı tamamlanıp **7 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Highlights Library:** 'Exploring Art at the Museum' (Level 7) kitabı dinlenip okunacak, etkinlikleri yapılacak; ödevdeki soruları bu hikâyeye göre cevaplanacak.\n\n3️⃣ **Metodbox:** Ev Çalışmaları'ndaki 4.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 11 with AUDIO'.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Gizli Müze 🎨:** Evden 5 güvenli eşya seçip ailece komik bir yüz, hayvan ya da hayal ettiğin bir eser yap. Esere isim verip ailene tanıt (*My masterpiece is called 'Funny Robot'. I made it with my dad.*).\n\n💡 **Konu hatırlatması – used to / didn't use to:** Geçmişteki alışkanlıklar için kullanılır. *I used to play with toy cars. I didn't use to like vegetables.*")
+    st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
+
+elif secim == "12":
+    st.info("📌 **12. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıdı:** 'Weekend Worksheet 12' (Louis Braille okuma parçası, icatlar, used to / didn't use to) tamamlanıp **14 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Metodbox:** Ev Çalışmaları'ndaki 11.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 12 with AUDIO'.\n\n3️⃣ **Aile Etkinliği (BRIGHT) – Ailece Eğlence Yarışması 🎲:** Bir aile büyüğünden çocukken oynadığı bir oyunu öğren ve birlikte oynayın. Sonra öğrendiklerini İngilizce anlat (*My mom used to play hide-and-seek when she was a child. Today, we played it together. It was so much fun!*).\n\n4️⃣ **Highlights:** Ödevin üzerindeki kitap okunacak.\n\n💡 **Konu hatırlatması:** *People used to write letters, but now they send emails.* · *People didn't use to have smartphones.* (Olumsuzda **use**, used değil!)")
     st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
 
 # Videolar ve Oyunları 2 Sütuna Ayırma
