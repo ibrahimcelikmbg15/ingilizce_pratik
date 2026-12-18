@@ -136,6 +136,15 @@ haftalik_linkler = {
             "https://wordwall.net/resource/12674982?wwmethod=link",
             "https://wordwall.net/resource/100572640?wwmethod=link"
         ]
+    },
+    "13": {
+        "youtube": [],
+        "wordwall": [
+            "https://wordwall.net/resource/100424169?wwmethod=link",
+            "https://wordwall.net/resource/86291321?wwmethod=link",
+            "https://wordwall.net/resource/68811823?wwmethod=link",
+            "https://wordwall.net/resource/90169818?wwmethod=link"
+        ]
     }
 }
 
@@ -194,6 +203,10 @@ elif secim == "11":
 
 elif secim == "12":
     st.info("📌 **12. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıdı:** 'Weekend Worksheet 12' (Louis Braille okuma parçası, icatlar, used to / didn't use to) tamamlanıp **14 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Metodbox:** Ev Çalışmaları'ndaki 11.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 12 with AUDIO'.\n\n3️⃣ **Aile Etkinliği (BRIGHT) – Ailece Eğlence Yarışması 🎲:** Bir aile büyüğünden çocukken oynadığı bir oyunu öğren ve birlikte oynayın. Sonra öğrendiklerini İngilizce anlat (*My mom used to play hide-and-seek when she was a child. Today, we played it together. It was so much fun!*).\n\n4️⃣ **Highlights:** Ödevin üzerindeki kitap okunacak.\n\n💡 **Konu hatırlatması:** *People used to write letters, but now they send emails.* · *People didn't use to have smartphones.* (Olumsuzda **use**, used değil!)")
+    st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
+
+elif secim == "13":
+    st.info("📌 **13. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıtları:** 'Weekend Worksheet 13' ile ek ödev 'Will / Won't – Technology and the Future' kâğıdı tamamlanıp **21 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Highlights Library:** 'The Good Old Days' (Level 6) kitabı okunup quizi çözülecek; ödevdeki C ve D soruları bu kitaba göre cevaplanacak.\n\n3️⃣ **Metodbox:** Ev Çalışmaları'ndaki 18.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 13 with AUDIO'. Ayrıca BrainPOP ELL'de 'The Dog Show' (Level 2, Unit 1) izlenecek.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Röportaj 🎤:** Anne ya da babana senin yaşındayken en sevdiği oyunu sor: Oyunun adı ne? Kaç kişi oynanır? Neler gerekir? Nasıl oynanır? Cevapları ödeve not et.\n\n5️⃣ **Dijital Görev:** Canva'da, röportajda öğrendiğin oyunu anlatan bir broşür hazırla.\n\n💡 **Konu hatırlatması – will / won't (gelecek zaman):** *People **will** use more smart devices in the future.* · *A self-driving car **won't** need a driver.* (will/won't'tan sonra fiil yalın gelir.)")
     st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
 
 # Videolar ve Oyunları 2 Sütuna Ayırma
