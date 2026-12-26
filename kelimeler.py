@@ -537,7 +537,6 @@ ODEVLER = {
         "baslik": "14. hafta – Gelecek ve teknoloji, will / won't",
         "kelimeler": [
             ('planets', 'gezegenler', 'People will live on other planets.'),
-            ('spaceships', 'uzay gemileri', 'We will fly in spaceships.'),
             ('fuel', 'yakıt', "The spaceships won't need fuel."),
             ('sunlight', 'güneş ışığı', 'They will run on sunlight.'),
             ('submarine', 'denizaltı', 'The desk will turn into a submarine.'),
