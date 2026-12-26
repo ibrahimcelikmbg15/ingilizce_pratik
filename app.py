@@ -182,7 +182,7 @@ st.markdown("""
 
 st.markdown("---")
 
-sekme_odev, sekme_defter, sekme_test, sekme_ing = st.tabs(["📚 Haftalık Ödevler", "📒 Kelime Defterim", "📝 Kelime Testi", "🇬🇧 English Test"])
+sekme_odev, sekme_defter, sekme_test, sekme_ing = st.tabs(["📚 Haftalık Ödevler", "📒 Kelime Defterim", "📝 Kelime Testi", "🔤 English Test"])
 
 with sekme_odev:
     # Hafta Seçimi (haftalar sözlükten otomatik gelir, en son hafta seçili açılır)
@@ -420,7 +420,7 @@ with sekme_test:
 
 
 with sekme_ing:
-    st.subheader("🇬🇧 English Test – Fill in the Blank")
+    st.subheader("🔤 English Test – Fill in the Blank")
     st.write("Read each sentence. Think about its meaning. Choose the word that fits the blank.")
     ing_secenek = {"All words": lambda g: True,
                    "Book words (Unit 1–8)": lambda g: g[3] == "kitap",
