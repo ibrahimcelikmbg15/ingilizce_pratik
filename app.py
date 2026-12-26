@@ -251,14 +251,18 @@ with sekme_odev:
 # KELİME DEFTERİ ve KELİME TESTİ (Amaze 4 Book A ünite kelimeleri)
 # ---------------------------------------------------------------
 with sekme_defter:
-    st.subheader("📒 Kelime Defterim – Amaze 4")
-    st.write("Her ünitenin kelimeleri, Türkçe anlamları ve örnek cümleleri. "
+    st.subheader("📒 Kelime Defterim – Amaze 4 ve Haftalık Ödevler")
+    st.write("Amaze 4 kitabındaki (ünite kelimeleri ve okuma metinleri) ve haftalık ödevlerdeki kelimeler, Türkçe anlamları ve örnek cümleleri. "
              "Defterine her kelimeyi yaz, sonra **kendi cümleni** kur!")
     unite_d = st.selectbox("Ünite seç:", list(UNITELER.keys()),
                            format_func=lambda u: UNITELER[u]["baslik"], key="defter_unite")
-    for en, tr, ornek in UNITELER[unite_d]["kelimeler"]:
+    kaynaklar = sorted({k[3] for k in UNITELER[unite_d]["kelimeler"]}, key=lambda x: (not x.startswith("Kitap"), x))
+    kaynak_sec = st.multiselect("Kaynak:", kaynaklar, default=kaynaklar, key=f"kaynak_{unite_d}")
+    secili = [k for k in UNITELER[unite_d]["kelimeler"] if k[3] in kaynak_sec]
+    st.caption(f"{len(secili)} kelime")
+    for en, tr, ornek, kaynak in secili:
         with st.expander(f"**{en}** – {tr}"):
-            st.markdown(f"🗣️ *{ornek}*")
+            st.markdown(f"🗣️ *{ornek}*  \n📍 _{kaynak}_")
             st.text_input("✏️ Benim cümlem:", key=f"cumle_{unite_d}_{en}",
                           placeholder="Bu kelimeyle kendi cümleni yaz...")
 
@@ -266,12 +270,12 @@ with sekme_test:
     st.subheader("📝 Kelime Testi – Kelimeleri ne kadar biliyorum?")
     st.write("Ünite seç, testi başlat. Her soruda doğru cevabı işaretle, sonunda puanını ve "
              "tekrar etmen gereken kelimeleri gör.")
-    secenekler = ["Tüm üniteler"] + [UNITELER[u]["baslik"] for u in UNITELER]
+    secenekler = ["Tüm kelimeler"] + [UNITELER[u]["baslik"] for u in UNITELER]
     test_secim = st.selectbox("Hangi üniteden?", secenekler, key="test_unite")
     soru_sayisi = st.slider("Kaç soru?", 5, 20, 10, key="soru_sayisi")
 
     def havuz_olustur(secim):
-        if secim == "Tüm üniteler":
+        if secim == "Tüm kelimeler":
             return [(u, k) for u in UNITELER for k in UNITELER[u]["kelimeler"]]
         u = next(u for u in UNITELER if UNITELER[u]["baslik"] == secim)
         return [(u, k) for k in UNITELER[u]["kelimeler"]]
@@ -280,7 +284,7 @@ with sekme_test:
         tum_kelimeler = [k for u in UNITELER for k in UNITELER[u]["kelimeler"]]
         secilen = random.sample(havuz, min(adet, len(havuz)))
         sorular = []
-        for i, (u, (en, tr, ornek)) in enumerate(secilen):
+        for i, (u, (en, tr, ornek, kaynak)) in enumerate(secilen):
             ayni_unite = [k for k in UNITELER[u]["kelimeler"] if k[0] != en]
             yanlislar = random.sample(ayni_unite, 3) if len(ayni_unite) >= 3 else \
                 random.sample([k for k in tum_kelimeler if k[0] != en], 3)
@@ -301,7 +305,7 @@ with sekme_test:
                 siklar = [en] + [y[0] for y in yanlislar]
             random.shuffle(siklar)
             sorular.append({"metin": metin, "dogru": dogru, "siklar": siklar,
-                            "en": en, "tr": tr, "unite": u})
+                            "en": en, "tr": tr, "unite": u, "kaynak": kaynak})
         return sorular
 
     if st.button("🚀 Testi Başlat / Yeni Test", type="primary"):
@@ -340,7 +344,7 @@ with sekme_test:
             if yanlislar:
                 st.markdown("**Tekrar etmen gereken kelimeler:**")
                 for s in yanlislar:
-                    st.markdown(f"- **{s['en']}** = {s['tr']}  _(Unit {s['unite']})_")
+                    st.markdown(f"- **{s['en']}** = {s['tr']}  _({UNITELER[s['unite']]['baslik'].split(' –')[0]} · {s['kaynak']})_")
 
 
 # Büyük ve Gösterişli Sistem Mimarı İmzası
