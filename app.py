@@ -1,6 +1,6 @@
 import random
 import streamlit as st
-from kelimeler import UNITELER
+from kelimeler import UNITELER, ODEVLER, gruplar, norm, tekrar_dizini
 
 haftalik_linkler = {
     "1": {
@@ -248,64 +248,133 @@ with sekme_odev:
 
 
 # ---------------------------------------------------------------
-# KELİME DEFTERİ ve KELİME TESTİ (Amaze 4 Book A ünite kelimeleri)
+# KELİME DEFTERİ ve KELİME TESTİ
+# Kitap (Amaze 4 Book A Unit 1–8) ve Haftalık Ödevler (1–14. hafta) ayrı gruplar.
+# Bir kelime başka yerde de geçiyorsa yanında atıf gösterilir.
 # ---------------------------------------------------------------
+GRUPLAR = gruplar()
+TEKRAR = tekrar_dizini()
+GRUP_BUL = {g[0]: g for g in GRUPLAR}
+
+
+def diger_yerler(kelime, kisa_ad):
+    return [y for y in TEKRAR.get(norm(kelime), []) if y != kisa_ad]
+
+
+# Yazılan cümleler: sayfa açıkken burada tutulur, indirilip geri yüklenebilir
+if "cumleler" not in st.session_state:
+    st.session_state["cumleler"] = {}
+
+
+def cumle_kaydet(anahtar, widget_key):
+    metin = st.session_state.get(widget_key, "").strip()
+    if metin:
+        st.session_state["cumleler"][anahtar] = metin
+    else:
+        st.session_state["cumleler"].pop(anahtar, None)
+
+
+def cumleler_csv():
+    satirlar = ["kelime;anlam;cumle"]
+    anlam = {norm(k[0]): (k[0], k[1]) for g in GRUPLAR for k in g[4]}
+    for anahtar, cumle in sorted(st.session_state["cumleler"].items()):
+        en, tr = anlam.get(anahtar, (anahtar, ""))
+        satirlar.append(f"{en};{tr};{cumle.replace(';', ',')}")
+    return "\n".join(satirlar).encode("utf-8-sig")
+
+
 with sekme_defter:
-    st.subheader("📒 Kelime Defterim – Amaze 4 ve Haftalık Ödevler")
-    st.write("Amaze 4 kitabındaki (ünite kelimeleri ve okuma metinleri) ve haftalık ödevlerdeki kelimeler, Türkçe anlamları ve örnek cümleleri. "
-             "Defterine her kelimeyi yaz, sonra **kendi cümleni** kur!")
-    unite_d = st.selectbox("Ünite seç:", list(UNITELER.keys()),
-                           format_func=lambda u: UNITELER[u]["baslik"], key="defter_unite")
-    kaynaklar = sorted({k[3] for k in UNITELER[unite_d]["kelimeler"]}, key=lambda x: (not x.startswith("Kitap"), x))
-    kaynak_sec = st.multiselect("Kaynak:", kaynaklar, default=kaynaklar, key=f"kaynak_{unite_d}")
-    secili = [k for k in UNITELER[unite_d]["kelimeler"] if k[3] in kaynak_sec]
-    st.caption(f"{len(secili)} kelime")
-    for en, tr, ornek, kaynak in secili:
-        with st.expander(f"**{en}** – {tr}"):
+    st.subheader("📒 Kelime Defterim")
+    st.write("Kelimeyi defterine yaz, anlamını ve örnek cümleyi oku, sonra **kendi cümleni** kur. "
+             "🔁 işareti, kelimenin başka bir ünitede ya da haftada da geçtiğini gösterir.")
+
+    with st.expander("💾 Cümlelerimi kaydet / geri yükle", expanded=False):
+        st.write("Yazdığın cümleler sayfa açık kaldıkça durur. Sayfayı kapatmadan önce **indir** düğmesiyle "
+                 "bilgisayarına kaydet. Bir dahaki sefere o dosyayı buradan **yükle**, cümlelerin geri gelsin.")
+        st.download_button("⬇️ Cümlelerimi indir (Excel'de açılır)", data=cumleler_csv(),
+                           file_name="gokalp_cumlelerim.csv", mime="text/csv")
+        yuklenen = st.file_uploader("⬆️ Daha önce indirdiğin cümle dosyasını yükle", type=["csv"])
+        if yuklenen is not None and st.session_state.get("yuklenen_dosya") != yuklenen.name:
+            for satir in yuklenen.getvalue().decode("utf-8-sig").splitlines()[1:]:
+                parca = satir.split(";", 2)
+                if len(parca) == 3 and parca[2].strip():
+                    st.session_state["cumleler"][norm(parca[0])] = parca[2].strip()
+            st.session_state["yuklenen_dosya"] = yuklenen.name
+            st.success(f"{len(st.session_state['cumleler'])} cümle yüklendi.")
+        st.caption(f"Şu ana kadar yazdığın cümle sayısı: {len(st.session_state['cumleler'])}")
+
+    tur = st.radio("Kaynak:", ["📘 Kitap (Amaze 4)", "📝 Haftalık Ödevler"], horizontal=True, key="defter_tur")
+    tur_kod = "kitap" if tur.startswith("📘") else "odev"
+    secenek = [g[0] for g in GRUPLAR if g[3] == tur_kod]
+    grup_kod = st.selectbox("Ünite / hafta seç:", secenek, format_func=lambda k: GRUP_BUL[k][2], key="defter_grup")
+    _, kisa, baslik, _, kelimeler = GRUP_BUL[grup_kod]
+    if tur_kod == "kitap":
+        kaynaklar = sorted({k[3] for k in kelimeler})
+        kaynak_sec = st.multiselect("Bölüm:", kaynaklar, default=kaynaklar, key=f"kaynak_{grup_kod}")
+        kelimeler = [k for k in kelimeler if k[3] in kaynak_sec]
+    st.caption(f"{len(kelimeler)} kelime")
+    for en, tr, ornek, kaynak in kelimeler:
+        diger = diger_yerler(en, kisa)
+        isaret = " 🔁" if diger else ""
+        yazildi = " ✏️" if norm(en) in st.session_state["cumleler"] else ""
+        with st.expander(f"**{en}** – {tr}{isaret}{yazildi}"):
             st.markdown(f"🗣️ *{ornek}*  \n📍 _{kaynak}_")
-            st.text_input("✏️ Benim cümlem:", key=f"cumle_{unite_d}_{en}",
-                          placeholder="Bu kelimeyle kendi cümleni yaz...")
+            if diger:
+                st.markdown(f"🔁 Bu kelime şurada da geçiyor: **{', '.join(diger)}**")
+            anahtar = norm(en)
+            wkey = f"cumle_{grup_kod}_{anahtar}"
+            st.text_input("✏️ Benim cümlem:", value=st.session_state["cumleler"].get(anahtar, ""),
+                          key=wkey, on_change=cumle_kaydet, args=(anahtar, wkey),
+                          placeholder="Bu kelimeyle kendi cümleni yaz ve Enter'a bas")
 
 with sekme_test:
     st.subheader("📝 Kelime Testi – Kelimeleri ne kadar biliyorum?")
-    st.write("Ünite seç, testi başlat. Her soruda doğru cevabı işaretle, sonunda puanını ve "
+    st.write("Bir grup seç, testi başlat. Her soruda doğru cevabı işaretle, sonunda puanını ve "
              "tekrar etmen gereken kelimeleri gör.")
-    secenekler = ["Tüm kelimeler"] + [UNITELER[u]["baslik"] for u in UNITELER]
-    test_secim = st.selectbox("Hangi üniteden?", secenekler, key="test_unite")
+    havuz_sec = {"Tüm kelimeler": lambda g: True,
+                 "Tüm kitap kelimeleri (Unit 1–8)": lambda g: g[3] == "kitap",
+                 "Tüm ödev kelimeleri (1–14. hafta)": lambda g: g[3] == "odev"}
+    for g in GRUPLAR:
+        havuz_sec[g[2]] = (lambda kod: (lambda x: x[0] == kod))(g[0])
+    test_secim = st.selectbox("Hangi kelimelerden?", list(havuz_sec.keys()), key="test_unite")
     soru_sayisi = st.slider("Kaç soru?", 5, 20, 10, key="soru_sayisi")
 
     def havuz_olustur(secim):
-        if secim == "Tüm kelimeler":
-            return [(u, k) for u in UNITELER for k in UNITELER[u]["kelimeler"]]
-        u = next(u for u in UNITELER if UNITELER[u]["baslik"] == secim)
-        return [(u, k) for k in UNITELER[u]["kelimeler"]]
+        havuz, gorulen = [], set()
+        for g in GRUPLAR:
+            if havuz_sec[secim](g):
+                for k in g[4]:
+                    if norm(k[0]) not in gorulen:
+                        gorulen.add(norm(k[0]))
+                        havuz.append((g, k))
+        return havuz
 
     def soru_uret(havuz, adet):
-        tum_kelimeler = [k for u in UNITELER for k in UNITELER[u]["kelimeler"]]
+        tum = {norm(k[0]): k for g in GRUPLAR for k in g[4]}
         secilen = random.sample(havuz, min(adet, len(havuz)))
         sorular = []
-        for i, (u, (en, tr, ornek, kaynak)) in enumerate(secilen):
-            ayni_unite = [k for k in UNITELER[u]["kelimeler"] if k[0] != en]
-            yanlislar = random.sample(ayni_unite, 3) if len(ayni_unite) >= 3 else \
-                random.sample([k for k in tum_kelimeler if k[0] != en], 3)
+        for i, (g, (en, tr, ornek, kaynak)) in enumerate(secilen):
+            ayni = [k for k in g[4] if norm(k[0]) != norm(en)]
+            if len(ayni) < 3:
+                ayni = [k for k in tum.values() if norm(k[0]) != norm(en)]
+            yanlislar = []
+            for k in random.sample(ayni, len(ayni)):
+                if k[0] not in [y[0] for y in yanlislar] and k[1] != tr:
+                    yanlislar.append(k)
+                if len(yanlislar) == 3:
+                    break
             tip = i % 3
-            if tip == 0:   # İngilizce -> Türkçe
-                metin = f"**{en}** ne demek?"
-                dogru = tr
-                siklar = [tr] + [y[1] for y in yanlislar]
-            elif tip == 1:  # Türkçe -> İngilizce
-                metin = f"**{tr}** İngilizcede nasıl söylenir?"
-                dogru = en
-                siklar = [en] + [y[0] for y in yanlislar]
-            else:          # Cümlede boşluk doldurma
+            if tip == 0:
+                metin, dogru, siklar = f"**{en}** ne demek?", tr, [tr] + [y[1] for y in yanlislar]
+            elif tip == 1:
+                metin, dogru, siklar = f"**{tr}** İngilizcede nasıl söylenir?", en, [en] + [y[0] for y in yanlislar]
+            else:
                 bas = ornek.lower().find(en.lower())
                 bosluklu = ornek[:bas] + "______" + ornek[bas + len(en):]
-                metin = f"Boşluğa hangi kelime gelir?  \n*{bosluklu}*"
-                dogru = en
-                siklar = [en] + [y[0] for y in yanlislar]
+                metin, dogru, siklar = f"Boşluğa hangi kelime gelir?  \n*{bosluklu}*", en, [en] + [y[0] for y in yanlislar]
             random.shuffle(siklar)
-            sorular.append({"metin": metin, "dogru": dogru, "siklar": siklar,
-                            "en": en, "tr": tr, "unite": u, "kaynak": kaynak})
+            sorular.append({"metin": metin, "dogru": dogru, "siklar": siklar, "en": en, "tr": tr,
+                            "yer": g[1], "diger": diger_yerler(en, g[1])})
         return sorular
 
     if st.button("🚀 Testi Başlat / Yeni Test", type="primary"):
@@ -319,14 +388,12 @@ with sekme_test:
         with st.form("kelime_testi"):
             for i, s in enumerate(sorular, 1):
                 st.markdown(f"**{i}.** {s['metin']}")
-                st.radio("Cevabın:", s["siklar"], index=None, key=f"cevap_{i}",
-                         label_visibility="collapsed")
+                st.radio("Cevabın:", s["siklar"], index=None, key=f"cevap_{i}", label_visibility="collapsed")
             bitir = st.form_submit_button("✅ Testi Bitir")
         if bitir:
             st.session_state["test_bitti"] = True
         if st.session_state.get("test_bitti"):
-            dogru_sayisi = 0
-            yanlislar = []
+            dogru_sayisi, yanlislar = 0, []
             for i, s in enumerate(sorular, 1):
                 if st.session_state.get(f"cevap_{i}") == s["dogru"]:
                     dogru_sayisi += 1
@@ -344,7 +411,8 @@ with sekme_test:
             if yanlislar:
                 st.markdown("**Tekrar etmen gereken kelimeler:**")
                 for s in yanlislar:
-                    st.markdown(f"- **{s['en']}** = {s['tr']}  _({UNITELER[s['unite']]['baslik'].split(' –')[0]} · {s['kaynak']})_")
+                    yer = ", ".join([s["yer"]] + s["diger"])
+                    st.markdown(f"- **{s['en']}** = {s['tr']}  _({yer})_")
 
 
 # Büyük ve Gösterişli Sistem Mimarı İmzası
