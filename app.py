@@ -182,7 +182,7 @@ st.markdown("""
 
 st.markdown("---")
 
-sekme_odev, sekme_defter, sekme_test = st.tabs(["📚 Haftalık Ödevler", "📒 Kelime Defterim", "📝 Kelime Testi"])
+sekme_odev, sekme_defter, sekme_test, sekme_ing = st.tabs(["📚 Haftalık Ödevler", "📒 Kelime Defterim", "📝 Kelime Testi", "🇬🇧 English Test"])
 
 with sekme_odev:
     # Hafta Seçimi (haftalar sözlükten otomatik gelir, en son hafta seçili açılır)
@@ -252,8 +252,12 @@ with sekme_odev:
 # Kitap (Amaze 4 Book A Unit 1–8) ve Haftalık Ödevler (1–14. hafta) ayrı gruplar.
 # Bir kelime başka yerde de geçiyorsa yanında atıf gösterilir.
 # ---------------------------------------------------------------
-GRUPLAR = gruplar()
-TEKRAR = tekrar_dizini()
+@st.cache_resource
+def _kelime_verisi():
+    return gruplar(), tekrar_dizini()
+
+
+GRUPLAR, TEKRAR = _kelime_verisi()
 GRUP_BUL = {g[0]: g for g in GRUPLAR}
 
 
@@ -414,6 +418,83 @@ with sekme_test:
                     yer = ", ".join([s["yer"]] + s["diger"])
                     st.markdown(f"- **{s['en']}** = {s['tr']}  _({yer})_")
 
+
+with sekme_ing:
+    st.subheader("🇬🇧 English Test – Fill in the Blank")
+    st.write("Read each sentence. Think about its meaning. Choose the word that fits the blank.")
+    ing_secenek = {"All words": lambda g: True,
+                   "Book words (Unit 1–8)": lambda g: g[3] == "kitap",
+                   "Homework words (Weeks 1–14)": lambda g: g[3] == "odev"}
+    for g in GRUPLAR:
+        etiket = g[2].split(" –")[0] if g[3] == "kitap" else f"Week {g[0][1:]}"
+        if g[3] == "kitap":
+            etiket = g[2]
+        ing_secenek[etiket] = (lambda kod: (lambda x: x[0] == kod))(g[0])
+    ing_secim = st.selectbox("Choose words:", list(ing_secenek.keys()), key="ing_havuz")
+    ing_sayi = st.slider("How many questions?", 5, 20, 10, key="ing_sayi")
+
+    def ing_soru_uret(secim, adet):
+        havuz, gorulen = [], set()
+        for g in GRUPLAR:
+            if ing_secenek[secim](g):
+                for k in g[4]:
+                    if norm(k[0]) not in gorulen:
+                        gorulen.add(norm(k[0]))
+                        havuz.append((g, k))
+        tum = [(g, k) for g in GRUPLAR for k in g[4]]
+        sorular = []
+        for g, (en, tr, ornek, kaynak) in random.sample(havuz, min(adet, len(havuz))):
+            # Wrong choices come from other units/weeks so only one word fits the sentence
+            adaylar = [k[0] for gg, k in tum if gg[0] != g[0] and norm(k[0]) != norm(en)
+                       and k[0].lower() not in ornek.lower()]
+            yanlis = []
+            for w in random.sample(adaylar, len(adaylar)):
+                if w not in yanlis and norm(w) not in [norm(y) for y in yanlis]:
+                    yanlis.append(w)
+                if len(yanlis) == 3:
+                    break
+            bas = ornek.lower().find(en.lower())
+            bosluklu = ornek[:bas] + "______" + ornek[bas + len(en):]
+            siklar = [en] + yanlis
+            random.shuffle(siklar)
+            sorular.append({"cumle": bosluklu, "tam": ornek, "dogru": en, "siklar": siklar})
+        return sorular
+
+    if st.button("🚀 Start / New Test", type="primary", key="ing_basla"):
+        st.session_state["ing_sorular"] = ing_soru_uret(ing_secim, ing_sayi)
+        st.session_state["ing_bitti"] = False
+        for anahtar in [k for k in st.session_state if str(k).startswith("ing_cevap_")]:
+            del st.session_state[anahtar]
+
+    ing_sorular = st.session_state.get("ing_sorular")
+    if ing_sorular:
+        with st.form("ing_testi"):
+            for i, s in enumerate(ing_sorular, 1):
+                st.markdown(f"**{i}.** *{s['cumle']}*")
+                st.radio("Your answer:", s["siklar"], index=None, key=f"ing_cevap_{i}", label_visibility="collapsed")
+            ing_bitir = st.form_submit_button("✅ Finish")
+        if ing_bitir:
+            st.session_state["ing_bitti"] = True
+        if st.session_state.get("ing_bitti"):
+            dogru_sayi, yanlislar = 0, []
+            for i, s in enumerate(ing_sorular, 1):
+                if st.session_state.get(f"ing_cevap_{i}") == s["dogru"]:
+                    dogru_sayi += 1
+                else:
+                    yanlislar.append(s)
+            yuzde = round(100 * dogru_sayi / len(ing_sorular))
+            st.metric("Your score", f"{dogru_sayi} / {len(ing_sorular)}", f"{yuzde}%")
+            if yuzde >= 90:
+                st.success("🌟 Excellent! You know these words very well.")
+                st.balloons()
+            elif yuzde >= 70:
+                st.info("👍 Good job! Practice a few more words.")
+            else:
+                st.warning("💪 Keep practicing! Read the sentences again and try a new test.")
+            if yanlislar:
+                st.markdown("**Words to practice:**")
+                for s in yanlislar:
+                    st.markdown(f"- **{s['dogru']}** → *{s['tam']}*")
 
 # Büyük ve Gösterişli Sistem Mimarı İmzası
 st.markdown("""
