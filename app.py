@@ -145,6 +145,15 @@ haftalik_linkler = {
             "https://wordwall.net/resource/68811823?wwmethod=link",
             "https://wordwall.net/resource/90169818?wwmethod=link"
         ]
+    },
+    "14": {
+        "youtube": [],
+        "wordwall": [
+            "https://wordwall.net/tr/resource/29610311?wwmethod=link",
+            "https://wordwall.net/tr/resource/65229682?wwmethod=link",
+            "https://wordwall.net/tr/resource/12676071?wwmethod=link",
+            "https://wordwall.net/tr/resource/2844107?wwmethod=link"
+        ]
     }
 }
 
@@ -207,6 +216,10 @@ elif secim == "12":
 
 elif secim == "13":
     st.info("📌 **13. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıtları:** 'Weekend Worksheet 13' ile ek ödev 'Will / Won't – Technology and the Future' kâğıdı tamamlanıp **21 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Highlights Library:** 'The Good Old Days' (Level 6) kitabı okunup quizi çözülecek; ödevdeki C ve D soruları bu kitaba göre cevaplanacak.\n\n3️⃣ **Metodbox:** Ev Çalışmaları'ndaki 18.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 13 with AUDIO'. Ayrıca BrainPOP ELL'de 'The Dog Show' (Level 2, Unit 1) izlenecek.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Röportaj 🎤:** Anne ya da babana senin yaşındayken en sevdiği oyunu sor: Oyunun adı ne? Kaç kişi oynanır? Neler gerekir? Nasıl oynanır? Cevapları ödeve not et.\n\n5️⃣ **Dijital Görev:** Canva'da, röportajda öğrendiğin oyunu anlatan bir broşür hazırla.\n\n💡 **Konu hatırlatması – will / won't (gelecek zaman):** *People **will** use more smart devices in the future.* · *A self-driving car **won't** need a driver.* (will/won't'tan sonra fiil yalın gelir.)")
+    st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
+
+elif secim == "14":
+    st.info("📌 **14. Hafta Görevleri Hatırlatması:**\n\n1️⃣ **Çalışma Kâğıtları:** 'Weekend Worksheet 14' (gelecek ve teknoloji, will / won't) ile ek ödev 'Grade 4 Enriched' kâğıdı tamamlanıp **28 Aralık Pazartesi** okula teslim edilecek. Ad, soyad ve sınıf yazılmalı.\n\n2️⃣ **Highlights Library:** 'Space Stations' kitabı dinlenip okunacak.\n\n3️⃣ **Metodbox:** Ev Çalışmaları'ndaki 25.12.2026 tarihli video izlenip etkinlikleri yapılacak. Seslendirilmiş ödev: 'GRADE 4 WEEKEND WORKSHEET 14 with AUDIO'.\n\n4️⃣ **Aile Etkinliği (BRIGHT) – Geleceğin Müzesi 🏛️:** Ailece bugün kullandığımız ama gelecekte kullanılmayacağını düşündüğünüz bir eşya seçin, resmini çizin ve nedenini İngilizce yazın (*People won't use ... in the future because ...*).\n\n📚 **Bu hafta okulda (Unit 7 – Home Sweet Home):** Farklı ev türlerini tanımlama ve karşılaştırma, geleceğin evleri, müziğin ve etkinliklerin bize nasıl hissettirdiği.\n\n💡 **Konu hatırlatması – will / won't:** *Robots will help us with chores.* · *Cars won't use gasoline.* **Kelimeler:** avatar, data, space tourism, artificial intelligence, virtual reality, drone, the cloud, smart devices, robot, invention, spaceship, hologram.")
     st.markdown("[🚀 Metodbox'a Gitmek İçin Tıklayın](https://metodbox.com)")
 
 # Videolar ve Oyunları 2 Sütuna Ayırma
