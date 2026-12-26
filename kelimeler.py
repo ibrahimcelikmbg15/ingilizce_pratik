@@ -576,10 +576,14 @@ ODEVLER = {
 def norm(kelime):
     """Tekrarları bulmak için kelimeyi sadeleştirir (küçük harf, parantez ve çoğul eki atılır)."""
     k = kelime.lower().split("(")[0].strip()
-    for ek in ("ies", "es", "s"):
-        if len(k) > 4 and k.endswith(ek):
-            k = k[: -len(ek)] + ("y" if ek == "ies" else "")
-            break
+    if len(k) <= 3:
+        return k
+    if k.endswith("ies"):
+        return k[:-3] + "y"
+    if k.endswith(("ses", "xes", "zes", "ches", "shes", "oes")):
+        return k[:-2]
+    if k.endswith("s") and not k.endswith(("ss", "us", "is")):
+        return k[:-1]
     return k
 
 
@@ -595,12 +599,31 @@ def gruplar():
     return sonuc
 
 
+def _kelimeler(ifade):
+    """İfadeyi tek tek, sadeleştirilmiş kelimelere ayırır."""
+    return [norm(w) for w in ifade.lower().split("(")[0].replace("-", " ").split()
+            if w not in ("a", "an", "the", "to", "my", "of")]
+
+
+def _ilgili(a, b):
+    """İki ifade aynıysa ya da kısa olan uzunun içinde bütün kelime olarak geçiyorsa True."""
+    if norm(a) == norm(b):
+        return True
+    ka, kb = _kelimeler(a), _kelimeler(b)
+    kisa, uzun = (ka, kb) if len(ka) <= len(kb) else (kb, ka)
+    if not kisa or sum(len(w) for w in kisa) < 4:
+        return False
+    n = len(kisa)
+    return any(uzun[i:i + n] == kisa for i in range(len(uzun) - n + 1))
+
+
 def tekrar_dizini():
-    """Her kelime için geçtiği yerlerin listesi: norm(kelime) -> [kısa ad, ...]."""
+    """Her kelime için geçtiği yerler: norm(kelime) -> [kısa ad, ...] (aynı ya da içinde geçen kelimeler dahil)."""
+    hepsi = [(k[0], kisa) for _, kisa, _, _, kelimeler in gruplar() for k in kelimeler]
     dizin = {}
-    for _, kisa, _, _, kelimeler in gruplar():
-        for k in kelimeler:
-            yerler = dizin.setdefault(norm(k[0]), [])
-            if kisa not in yerler:
-                yerler.append(kisa)
+    for en, kisa in hepsi:
+        yerler = dizin.setdefault(norm(en), [])
+        for en2, kisa2 in hepsi:
+            if kisa2 not in yerler and _ilgili(en, en2):
+                yerler.append(kisa2)
     return dizin
